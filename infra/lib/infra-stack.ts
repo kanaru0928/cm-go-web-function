@@ -8,7 +8,7 @@ export class InfraStack extends cdk.Stack {
     super(scope, id, props);
 
     new lambda.WebFunction(this, "WebFunction", {
-      code: lambda.WebFunctionCode.fromAssetToManagedBucket(path.join(__dirname, "../entry")),
+      code: lambda.WebFunctionCode.fromAssetToManagedBucket(path.join(__dirname, "../../entry")),
       runtime: lambda.WebFunctionRuntime.NODEJS_24_X,
       defaultEndpointAuth: lambda.WebFunctionAuthType.APPLICATION_MANAGED,
     });
