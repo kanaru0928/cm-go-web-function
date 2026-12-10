@@ -2,6 +2,7 @@ package handler
 
 import (
 	"fmt"
+	"io"
 	"log"
 	"net"
 	"net/http"
@@ -23,6 +24,12 @@ func ServeHTTP(endpoint string) {
 }
 
 func sayHello(w http.ResponseWriter, r *http.Request) {
+	WriteInfo(w)
+
+	w.Header().Set("Content-Type", "text/plain")
+}
+
+func WriteInfo(w io.Writer) {
 	count := accessCount.Add(1)
 
 	fmt.Fprintln(w, "Hello, World!")
@@ -54,6 +61,4 @@ func sayHello(w http.ResponseWriter, r *http.Request) {
 	} else {
 		fmt.Fprintf(w, "Parent process cmdline: %s\n", ppidCmdlineStr)
 	}
-
-	w.Header().Set("Content-Type", "text/plain")
 }
