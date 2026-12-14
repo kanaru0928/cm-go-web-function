@@ -8,3 +8,5 @@ require (
 )
 
 require github.com/goccy/linuxwasm2go v0.1.0 // indirect
+
+tool github.com/goccy/go-linux/cmd/golinux
