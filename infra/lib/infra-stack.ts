@@ -13,6 +13,12 @@ export class InfraStack extends cdk.Stack {
       defaultEndpointAuth: lambda.WebFunctionAuthType.APPLICATION_MANAGED,
     });
 
+    new lambda.WebFunction(this, "ApacheWebFunction", {
+      code: lambda.WebFunctionCode.fromAssetToManagedBucket(path.join(__dirname, "../../apache")),
+      runtime: lambda.WebFunctionRuntime.NODEJS_24_X,
+      defaultEndpointAuth: lambda.WebFunctionAuthType.APPLICATION_MANAGED,
+    });
+
     const eventFn = new lambda.Function(this, "EventFunction", {
       runtime: lambda.Runtime.PROVIDED_AL2023,
       architecture: lambda.Architecture.ARM_64,
